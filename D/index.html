@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="按词频复习考研英语词汇，点击揭晓释义。"><title>小D</title><link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="desktop.css"><link rel="stylesheet" href="switch.css"><script src="../bridge.js"></script><link rel="stylesheet" href="../study-mobile.css"></head>
+<body><main class="wrap">
+<header class="top">
+  <div class="brand">
+    <h1><img src="icons/icon32.png" alt="">小D</h1>
+    <div class="transfer" role="group" aria-label="学习记录备份">
+      <button id="exportData" type="button"><span class="tool-icon" aria-hidden="true">↓</span>导出记录</button>
+      <button id="importData" type="button"><span class="tool-icon" aria-hidden="true">↑</span>导入记录</button>
+      <input id="importFile" type="file" accept=".json,application/json" hidden>
+    </div>
+  </div>
+<div id="desktopTools" class="desktop-tools" hidden>
+  <button id="rd-switch" type="button" title="切换到阅读" aria-label="切换到阅读">R</button>
+      <button id="rd-theme" type="button" title="切换到浅色模式" aria-label="切换到浅色模式"><span class="rd-moon" aria-hidden="true">☾</span><span class="rd-sun" aria-hidden="true">☀︎</span></button>
+      <button id="away" type="button" aria-label="离开模式" aria-pressed="false" title="离开模式。鼠标移出窗口时立即隐藏，可点托盘图标返回"><span class="away-eye" aria-hidden="true"><i></i></span></button>
+</div>
+  <div class="totals"><span>总词量 <strong id="total"></strong></span><span>简单词 <strong id="easyCount"></strong></span><span>记忆词 <strong id="favoriteCount"></strong></span></div>
+</header>
+<section class="study" aria-label="词表">
+<div class="toolbar">
+  <div class="tabs" role="group" aria-label="词表范围">
+    <button id="all" type="button" aria-pressed="true"><span class="tool-icon" aria-hidden="true">▤</span>全部</button>
+    <button id="easy" type="button" aria-pressed="false"><span class="tool-icon" aria-hidden="true">✓</span>简单词</button>
+    <button id="favorites" type="button" aria-pressed="false"><span class="tool-icon" aria-hidden="true">☆</span>记忆词</button>
+    <button id="favoriteSort" type="button" aria-pressed="false" title="按字母顺序排列记忆词" hidden>排序</button>
+  </div>
+  <nav class="pages" aria-label="分页">
+    <div class="controls">
+      <button id="prev" type="button"><span class="tool-icon chevron left" aria-hidden="true"></span>上一页</button>
+      <span class="counter" id="page" aria-live="polite"></span>
+      <button id="next" type="button">下一页<span class="tool-icon chevron" aria-hidden="true"></span></button>
+    </div>
+    <form id="jumpForm" class="jump" novalidate>
+      <input id="jumpPage" type="number" inputmode="numeric" min="1" max="1" step="1" placeholder="页码" aria-label="跳到页码" required aria-describedby="jumpStatus">
+      <button type="submit"><span class="tool-icon" aria-hidden="true">↪</span>跳转</button>
+    </form>
+  </nav>
+  <div class="options">
+    <label class="search"><span class="tool-icon magnifier" aria-hidden="true"></span><input id="search" type="search" aria-label="搜索英文单词" placeholder="搜索单词"></label>
+    <select id="frequency" aria-label="按词频筛选"><option value="">全部词频</option></select>
+    <button id="cover" type="button"><span class="tool-icon" aria-hidden="true">⊟</span>收起全部释义</button>
+  </div>
+</div>
+<div class="messages">
+  <span id="jumpStatus" role="status"></span>
+  <span id="transferStatus" role="status"></span>
+  <span id="audioStatus" role="status"></span>
+</div>
+<div id="list" class="sheet"></div>
+</section>
+
+</main>
+<script src="words.js"></script>
+<script src="vocabulary-words.js"></script><script src="study.js"></script></body></html>

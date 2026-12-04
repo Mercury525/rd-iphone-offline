@@ -1,0 +1,26 @@
+:root{color-scheme:dark;--bg:#141921;--surface:#1d2730;--line:#344550;--ink:#eef3ef;--muted:#a7bbb9;--accent:#b9e3d1;--active:#28413e}
+:root[data-theme=light]{color-scheme:light;--bg:#eef2ef;--surface:#fbfdfb;--line:#c8d9d1;--ink:#20312b;--muted:#47645a;--accent:#185b4c;--active:#daebe2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100vh;height:100dvh}
+button{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;min-height:42px;padding:5px 12px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.6;cursor:default}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 7px) max(13px,env(safe-area-inset-right)) 7px max(13px,env(safe-area-inset-left))}
+.brand,.settings,.actions{display:flex;align-items:center;gap:9px}
+.mark{width:40px;height:38px;border-radius:12px;display:grid;place-items:center;background:#b9e3d1;color:#18352f;font-weight:800;letter-spacing:.06em}
+#theme{min-width:44px;font-size:21px;padding:2px}
+main{min-height:0;position:relative}
+iframe{display:block;width:100%;height:100%;border:0;background:var(--bg)}
+[hidden]{display:none!important}
+nav{padding:6px max(13px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 6px) max(13px,env(safe-area-inset-left));display:grid;grid-template-columns:1fr 1fr;gap:9px;border-top:1px solid var(--line)}
+nav button{display:flex;justify-content:center;align-items:center;gap:8px}
+nav button[aria-current]{background:var(--active);color:var(--accent);border-color:var(--accent);font-weight:650}
+nav span{font-weight:750}
+dialog{width:min(430px,calc(100% - 28px));border:1px solid var(--line);border-radius:17px;background:var(--bg);color:var(--ink);padding:14px 17px}
+dialog::backdrop{background:#0a111ba8}
+dialog form{display:flex;align-items:center;justify-content:space-between}
+dialog h2,dialog h3{margin:0;font-size:1.08rem}
+dialog h2{font-size:1.2rem}
+dialog section{border-top:1px solid var(--line);padding:12px 0 3px;margin-top:12px}
+dialog p{font-size:.9rem;color:var(--muted);margin:7px 0;overflow-wrap:anywhere}
+dialog .actions{flex-wrap:wrap;margin-top:8px}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>小R</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="library.js"></script>
+  <script defer src="answers.js"></script>
+  <script defer src="dictionary.js"></script>
+  <script defer src="study.js"></script>
+  <script defer src="reader-words.js"></script>
+<link rel="stylesheet" href="switch.css"><script src="../bridge.js"></script><link rel="stylesheet" href="../study-mobile.css"></head>
+<body>
+  <header class="appbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">R</span>
+    </div>
+    <div class="tools">
+      <button id="rd-switch" type="button" title="切换到单词" aria-label="切换到单词">D</button>
+      <button id="rd-theme" type="button" title="切换到浅色模式" aria-label="切换到浅色模式"><span class="rd-moon" aria-hidden="true">☾</span><span class="rd-sun" aria-hidden="true">☀︎</span></button>
+      <button id="away" type="button" aria-label="离开模式" aria-pressed="false" title="离开模式。鼠标移出窗口时立即隐藏，可点托盘图标返回"><span class="away-eye" aria-hidden="true"><i></i></span></button>
+    </div>
+  </header>
+
+  <main class="desk">
+    <aside class="library" aria-label="真题目录">
+      <label for="year">真题年份</label>
+      <select id="year"></select>
+      <div class="year-progress">
+        <span id="year-progress"></span>
+        <progress id="year-bar"></progress>
+      </div>
+      <nav id="units" aria-label="本年篇目"></nav>
+    </aside>
+
+    <section class="workspace" aria-labelledby="unit-title">
+      <header class="unit-header">
+        <div>
+          <span class="eyebrow" id="unit-meta"></span>
+          <h2 id="unit-title"></h2>
+        </div>
+        <div class="tools">
+          <button id="focus" type="button" aria-pressed="false">专注阅读</button>
+          <button id="complete" type="button" aria-pressed="false">标记学完</button>
+        </div>
+      </header>
+
+      <div class="panes" id="panes">
+        <section class="pane passage" id="passage" tabindex="0" aria-label="原文">
+          <div class="reading">
+            <div class="reading-guide">原文</div>
+            <div id="article" lang="en"></div>
+          </div>
+        </section>
+        <section class="pane practice" id="practice" aria-label="练习">
+          <div class="practice-head">
+            <div class="practice-tabs" role="group" aria-label="练习栏视图">
+              <button id="questions-tab" type="button" aria-pressed="true">题目</button>
+              <button id="notes-tab" type="button" aria-pressed="false">笔记</button>
+              <span id="answered" aria-live="polite"></span>
+            </div>
+            <div id="grade-bar">
+              <span id="grade-summary" role="status"></span>
+              <button id="submit" type="button">提交</button>
+            </div>
+          </div>
+          <div id="questions"></div>
+          <div id="notes" hidden>
+            <label for="note">本篇笔记</label>
+            <textarea id="note" maxlength="10000" placeholder="记下题眼、生词或长难句…"></textarea>
+          </div>
+        </section>
+      </div>
+      <footer class="unit-footer">
+        <button id="previous" type="button">上一篇</button>
+        <span id="unit-position"></span>
+        <button id="next" type="button">下一篇</button>
+      </footer>
+    </section>
+  </main>
+
+  <aside id="word-tip" popover="auto" aria-label="单词释义">
+    <div class="rd-word-heading"><strong id="tip-word" lang="en"></strong><button id="rd-save-word" type="button" aria-label="加入小D记忆词" disabled>☆</button></div><p id="rd-word-feedback" role="status"></p>
+    <p id="tip-meaning" aria-live="polite"></p>
+  </aside>
+
+</body>
+</html>
